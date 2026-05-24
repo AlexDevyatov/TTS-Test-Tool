@@ -1,0 +1,51 @@
+# AiModelTester Configuration
+#
+# Each model requires its own SDK package installed separately.
+# Install instructions below.
+
+device: "auto"
+
+output_dir: "output"
+default_voice: "default"
+sample_rate: 22050
+
+models:
+  qwen3-tts:
+    enabled: true
+    # Install: pip install qwen-tts
+    hf_repo: "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
+    local_path: null
+    voice: "Vivian"
+    device: "auto"
+
+  fish-speech:
+    enabled: true
+    # Install: pip install git+https://github.com/fishaudio/fish-speech.git
+    # Weights: hf download fishaudio/s2-pro --local-dir checkpoints/s2-pro
+    hf_repo: "fishaudio/s2-pro"
+    local_path: "checkpoints/s2-pro"
+    voice: "default"
+    device: "auto"
+
+  vibevoice:
+    enabled: true
+    # Install: git clone https://github.com/microsoft/VibeVoice && pip install -e .[streamingtts]
+    # Model: microsoft/VibeVoice-Realtime-0.5B (auto-downloaded)
+    # Voice presets: demo/voices/streaming_model/*.pt from the cloned repo
+    hf_repo: "microsoft/VibeVoice-Realtime-0.5B"
+    local_path: null
+    voice: "Carter"
+    device: "auto"
+    voices_dir: null  # defaults to %TEMP%/VibeVoice-Repo/demo/voices/streaming_model
+
+benchmark:
+  warmup_runs: 1
+  measure_runs: 3
+  track_memory: true
+  track_cpu: true
+  track_gpu: true
+
+quality:
+  compute_wer: true
+  compute_pesq: false
+  asr_model: "openai/whisper-small"

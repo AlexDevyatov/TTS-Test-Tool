@@ -1,0 +1,15 @@
+.kilo/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.pytest_cache/
+.ruff_cache/
+output/
+checkpoints/
+.venv/
+venv/
+*.env
